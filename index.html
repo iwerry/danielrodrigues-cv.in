@@ -228,6 +228,27 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
 #path .certificate-link:hover{background:none;color:var(--ink)}
 #path .cert-note{max-width:75ch;font-size:1rem;margin-top:1.5rem}
 @media(max-width:760px){#path .tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--blue);padding:0 0 0 1.5rem;gap:2rem;margin:2rem 0 3rem}#path .tl article:before{left:calc(-1.5rem - 9px);top:.35rem}#path .ft,#path .certificate-list ul{grid-template-columns:1fr}#path .certificate-list{margin-top:2.5rem}#path .lang .lvl{min-width:80px}}
+
+/* Editorial Path: one reading axis, separate credential catalogue */
+#path.path-editorial{max-width:1180px}
+#path .tl{margin:2.5rem 0 4rem;gap:2rem}
+#path .path-details{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);padding-block:2rem;border-block:1px solid var(--mute);align-items:start}
+#path .path-details>*{min-width:0}
+#path .path-details .sub2{font-size:2rem;line-height:1.1}
+#path .credential{padding:.65rem 0;margin:0;background:none;border:0}
+#path .credential strong{font-size:1.2rem}
+#path .certificate-list{margin:3rem 0 0;border:0;padding:0}
+#path .certificate-list ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+#path .certificate-list .certificate-item{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;padding:1.5rem;background:var(--card);border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:12px;min-height:190px}
+#path .certificate-copy{flex:1;min-width:0}
+#path .certificate-copy strong{font-size:1.5rem;line-height:1.12}
+#path .certificate-copy small{font-size:1rem}
+#path .issuer-mark{background:#fff;width:44px;height:44px;flex:0 0 44px}
+#path .certificate-link{margin:0;min-height:44px}
+#path .cert-note a{color:var(--blue);text-underline-offset:4px}
+@media(max-width:950px){#path .certificate-list ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#path .path-details{grid-template-columns:1fr;gap:2.5rem}#path .tl{margin-bottom:2.5rem}}
+@media(max-width:520px){#path .certificate-list ul{grid-template-columns:1fr}#path .certificate-list .certificate-item{min-height:0}}
 </style>
 </head>
 <body>
@@ -305,32 +326,26 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
   </div>
 </section>
 
-<section id="path">
-  <h2 class="rv" data-i="n_path">Path</h2>
-  <div class="tl">
+<section id="path" class="path-editorial"><h2 class="rv" data-i="n_path">Path</h2><div class="tl">
     <article class="rv"><time>2002–2015</time><p data-i="t1">Computer assembly and configuration, then web design and CMS development (Drupal, WordPress, PHP and MySQL on GNU/Linux servers).</p></article>
     <article class="rv"><time>2016–Present</time><p data-i="t2">Draft Creative Studio — UX/UI design, responsive websites, front-end development and multidisciplinary creative production across motion, audiovisual and AI.</p></article>
     <article class="rv"><time>2021–2023</time><p data-i="t3">Audiovisual &amp; Filmmaking undergraduate studies (not completed), Universidade Uninabuco Digital.</p></article>
   </div>
-  <div class="ft rv">
-    <div><h3 class="sub2" data-i="s_lang">Languages</h3>
+  <div class="path-details"><div class="cert"><h3 class="sub2" data-i="s_certs">Credentials & Education</h3><p class="credential"><strong data-i="registered">Registered Journalist</strong><span>Brazil · DRT Nº 0016639/DF</span></p><p class="credential"><strong data-i="ai_cert">AI learning credentials · 6 completed</strong><span>Anthropic Claude Academy (5) · SpaceXSI Grok University (1)</span></p>
+      <strong data-i="deg">Audiovisual &amp; Filmmaking — Undergraduate Studies (not completed) · Universidade Uninabuco Digital · 2021–2023</strong>
+      <p data-i="certs">Additional training in audiovisual production, investigative journalism, fact-checking and AI.</p>
+      </div><div><h3 class="sub2" data-i="s_lang">Languages</h3>
       <ul class="lang">
         <li><span><span class="lang-name" data-i="l_pt">Portuguese · Native</span><small class="lang-label" data-lang-level="pt">Native proficiency · C2-equivalent</small></span><span class="lvl"><i class="f" style="--k:0"></i><i class="f" style="--k:1"></i><i class="f" style="--k:2"></i><i class="f" style="--k:3"></i></span></li>
         <li><span><span class="lang-name" data-i="l_es">Spanish · C1</span><small class="lang-label" data-lang-level="es">Advanced proficiency · C1</small></span><span class="lvl"><i class="f" style="--k:0"></i><i class="f" style="--k:1"></i><i class="f" style="--k:2"></i><i style="--k:3"></i></span></li>
         <li><span><span class="lang-name" data-i="l_en">English · B1</span><small class="lang-label" data-lang-level="en">Intermediate proficiency · B1</small></span><span class="lvl"><i class="f" style="--k:0"></i><i class="f" style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span></li>
       </ul></div>
-    <div class="cert"><h3 class="sub2" data-i="s_certs">Credentials & Education</h3><p class="credential"><strong data-i="registered">Registered Journalist</strong><span>Brazil · DRT Nº 0016639/DF</span></p><p class="credential"><strong data-i="ai_cert">AI learning credentials · 6 completed</strong><span>Anthropic Claude Academy (5) · SpaceXSI Grok University (1)</span></p>
-      <strong data-i="deg">Audiovisual &amp; Filmmaking — Undergraduate Studies (not completed) · Universidade Uninabuco Digital · 2021–2023</strong>
-      <p data-i="certs">Additional training in audiovisual production, investigative journalism, fact-checking and AI.</p>
-      </div>
-  </div>
-  <div class="certificate-list"><h4 data-i="cert_list_title">Completed learning credentials · 2026</h4><ul><li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Claude 101</strong><small>Anthropic · Claude Academy · Sep 2026</small></div><a class="certificate-link" href="https://www.linkedin.com/in/danielrodrigues-ux/details/certifications/" target="_blank" rel="noopener noreferrer" data-i="view_on_linkedin">LinkedIn profile</a></li>
-<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Claude Code 101</strong><small>Anthropic · Claude Academy · Sep 2026</small></div><a class="certificate-link" href="https://www.linkedin.com/in/danielrodrigues-ux/details/certifications/" target="_blank" rel="noopener noreferrer" data-i="view_on_linkedin">LinkedIn profile</a></li>
-<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Introduction to Claude Cowork</strong><small>Anthropic · Claude Academy · Oct 2026</small></div><a class="certificate-link" href="https://www.linkedin.com/in/danielrodrigues-ux/details/certifications/" target="_blank" rel="noopener noreferrer" data-i="view_on_linkedin">LinkedIn profile</a></li>
-<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>AI Fluency: Framework and Foundations</strong><small>Anthropic · Claude Academy · Oct 2026</small></div><a class="certificate-link" href="https://www.linkedin.com/in/danielrodrigues-ux/details/certifications/" target="_blank" rel="noopener noreferrer" data-i="view_on_linkedin">LinkedIn profile</a></li>
-<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Claude Platform 101</strong><small>Anthropic · Claude Academy · Nov 2026</small></div><a class="certificate-link" href="https://www.linkedin.com/in/danielrodrigues-ux/details/certifications/" target="_blank" rel="noopener noreferrer" data-i="view_on_linkedin">LinkedIn profile</a></li>
-<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=learn.grok.com&sz=128" alt="Grok University logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Getting Started With Grok Build</strong><small>SpaceXSI · Grok University · Dec 2026</small></div><a class="certificate-link" href="https://www.credential.net/bbd64c4a-d639-44a8-884b-fff019b94d4f" target="_blank" rel="noopener noreferrer" data-i="verify_badge">Verify badge</a></li></ul><p class="cert-note" data-i="cert_note">The Grok badge opens its individual public verification page. Other credentials link to the LinkedIn certifications section until direct badge URLs are confirmed.</p></div>
-</section>
+    </div><div class="certificate-list"><h4 data-i="cert_list_title">Completed learning credentials · 2026</h4><ul><li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Claude 101</strong><small>Anthropic · Claude Academy · Sep 2026</small></div></li>
+<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Claude Code 101</strong><small>Anthropic · Claude Academy · Sep 2026</small></div></li>
+<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Introduction to Claude Cowork</strong><small>Anthropic · Claude Academy · Oct 2026</small></div></li>
+<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>AI Fluency: Framework and Foundations</strong><small>Anthropic · Claude Academy · Oct 2026</small></div></li>
+<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Claude Platform 101</strong><small>Anthropic · Claude Academy · Nov 2026</small></div></li>
+<li class="certificate-item"><div class="issuer-mark"><img src="https://www.google.com/s2/favicons?domain=learn.grok.com&sz=128" alt="Grok University logo" width="42" height="42" loading="lazy" decoding="async"></div><div class="certificate-copy"><strong>Getting Started With Grok Build</strong><small>SpaceXSI · Grok University · Dec 2026</small></div><a class="certificate-link" href="https://www.credential.net/bbd64c4a-d639-44a8-884b-fff019b94d4f" target="_blank" rel="noopener noreferrer" data-i="verify_badge">Verify badge</a></li></ul><p class="cert-note"><a href="https://www.linkedin.com/in/danielrodrigues-ux/details/certifications/" target="_blank" rel="noopener noreferrer" data-i="view_on_linkedin">View on LinkedIn</a></p></div></section>
 
 <section id="contact" class="contact">
   <h2 class="rv" data-i="ct_h">Let's talk</h2>
