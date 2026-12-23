@@ -255,8 +255,8 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
 .sculpture canvas,.draft-window canvas,.terrain{display:block;width:100%;height:100%;pointer-events:none}
 .sculpture canvas{position:absolute;inset:0}
 #top .sculpture figcaption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:13px;align-items:center;white-space:nowrap;color:var(--mute);font:600 .72rem/1.2 monospace;letter-spacing:.1em}
-#kinetic-toggle{display:grid;place-items:center;background:var(--card);color:var(--ink);width:40px;height:40px;cursor:pointer;border:1px solid var(--ink);border-radius:50%;font:700 1rem/1 sans-serif}
-#kinetic-toggle:hover{background:var(--yellow);color:#081629}
+.sculpture button{display:grid;place-items:center;background:var(--card);color:var(--ink);width:44px;height:44px;cursor:pointer;border:1px solid var(--ink);border-radius:50%;font:700 1rem/1 sans-serif}
+.sculpture button:hover{background:var(--yellow);color:#081629}
 html.still *,html.still *:before,html.still *:after{animation-play-state:paused!important}
 .terrain{position:fixed;bottom:0;left:0;height:45vh;z-index:-1;opacity:.18}
 body{isolation:isolate}
@@ -284,6 +284,24 @@ body{isolation:isolate}
  header#top .role{font-size:1rem}
 }
 
+#top .sculpture figcaption{gap:5px;color:var(--ink);letter-spacing:.03em}
+#study{width:18ch;font-size:clamp(10px,2.7vw,12px)}
+#sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sites .card{padding:clamp(1rem,2vw,1.65rem);min-width:0}
+#sites .card:not(.draft-case) .tg{margin-top:auto;padding-top:.6rem}
+#sites img{display:block;width:100%;height:auto;border-radius:5px;outline:1px solid color-mix(in srgb,var(--ink) 23%,transparent);transition:transform .35s}
+#sites .project-view{aspect-ratio:2.12;object-fit:cover;object-position:top;margin-bottom:.6rem}
+#sites .draft-window{aspect-ratio:1710/1044}
+#sites a:focus-visible,.sculpture button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.stack{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stack ul{padding:0;margin:0}
+.stack li{padding:.24rem 0;line-height:1.48}
+.stack li:hover{padding-left:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#sites a:hover img{transform:scale(1.018)}}
+@media(max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#sites{grid-template-columns:1fr}#sites .draft-case{gap:1.25rem}}
+@media(max-width:560px){.stack{grid-template-columns:1fr;gap:1.5rem}}
+@media(max-width:360px){#top .sculpture figcaption{gap:2px}#study{width:16ch}}
 </style>
 </head>
 <body>
@@ -321,7 +339,7 @@ body{isolation:isolate}
     <a class="btn mag" href="https://github.com/iwerry" target="_blank" rel="noopener">GitHub ↗</a><a class="btn mag" href="https://www.linkedin.com/in/danielrodrigues-ux/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
   
-<figure class="sculpture"><canvas id="loom" aria-hidden="true"></canvas><figcaption><span>01 / CANVAS 2D</span><button type="button" id="kinetic-toggle" aria-label="Pause animations">Ⅱ</button></figcaption></figure>
+<figure class="sculpture"><canvas id="loom" aria-hidden="true"></canvas><figcaption><span id="study">01 / Creative Tech</span><button id="prev-study" aria-label="Previous">←</button><button type="button" id="kinetic-toggle" aria-label="Pause animations">Ⅱ</button><button id="next-study" aria-label="Next">→</button></figcaption></figure>
 </header>
 
 <div class="mq" aria-hidden="true"><div id="mq"><span>UX/UI</span><span>Front-End</span><span>React</span><span>TypeScript</span><span>Motion</span><span>Design Systems</span><span>Figma</span><span>Creative Tech</span><span>Canvas 2D</span><span>AI Skills</span><span>UX/UI</span><span>Front-End</span><span>React</span><span>TypeScript</span><span>Motion</span><span>Design Systems</span><span>Figma</span><span>Creative Tech</span><span>Canvas 2D</span><span>AI Skills</span></div></div>
@@ -353,11 +371,11 @@ body{isolation:isolate}
 <p data-i="draft_project">I designed and built this multilingual studio site. Seven procedural sculptures transform into one another through particles, with interactive lighting and playback controls.</p>
 <div class="tg"><span>JavaScript</span><span>Canvas 2D</span><span>UX/UI</span></div>
 <span class="go" data-i="go">Open</span></div>
-<div class="draft-window" aria-hidden="true"><canvas id="draft-canvas"></canvas><img src="draft-mark.svg" width="278" height="66" alt=""></div></a>
-<a class="card" href="https://brasilmostrajapao.com.br" target="_blank" rel="noopener noreferrer" aria-label="Brasil Mostra Japão: Digital experience for Brasil Mostra Japão, a Japanese cultural event."><span class="kind" data-i="k_web">Website · Platform</span><h3>Brasil Mostra Japão</h3><p data-i="d_b">Digital experience for Brasil Mostra Japão, a Japanese cultural event.</p><div class="tg"><span>Event</span><span>Web</span></div><span class="go" data-i="go">Open</span></a>
-<a class="card" href="https://www.projetoentreelas.com.br" target="_blank" rel="noopener noreferrer" aria-label="Entre Elas: Website of the Entre Elas project: free professional training for women in social vulnerability in the Federal District."><span class="kind" data-i="k_web">Website · Platform</span><h3>Entre Elas</h3><p data-i="d_e">Website of the Entre Elas project: free professional training for women in social vulnerability in the Federal District.</p><div class="tg"><span>Social Impact</span><span>UX</span></div><span class="go" data-i="go">Open</span></a>
-<a class="card" href="https://fotocidadedf.com.br" target="_blank" rel="noopener noreferrer" aria-label="Foto Cidade DF: Territorial mapping, cultural production and community communication platform for Sobradinho, Fercal and Grande Colorado (DF). PHP + MySQL + Vite."><span class="kind" data-i="k_web">Website · Platform</span><h3>Foto Cidade DF</h3><p data-i="d_p">Territorial mapping, cultural production and community communication platform for Sobradinho, Fercal and Grande Colorado (DF). PHP + MySQL + Vite.</p><div class="tg"><span>Photography</span><span>Community</span></div><span class="go" data-i="go">Open</span></a>
-<a class="card" href="https://fotografiabsb.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Photography 60+: Eight-week photography course I created and taught for learners aged 60 and over."><span class="kind" data-i="k_edu">Education</span><h3>Photography 60+</h3><p data-i="d_f">Eight-week photography course I created and taught for learners aged 60 and over.</p><div class="tg"><span>Education</span><span>React</span></div><span class="go" data-i="go">Open</span></a></div>
+<img class="draft-window" loading="lazy" src="draft-preview.svg" width="1710" height="1044" alt=""></a>
+<a class="card" href="https://brasilmostrajapao.com.br" target="_blank" rel="noopener noreferrer"><img class="project-view" loading="lazy" decoding="async" src="https://draftcreative.com.br/work/brasil-mostra-japao.jpg" alt=""><span class="kind" data-i="k_web">Website · Platform</span><h3>Brasil Mostra Japão</h3><p data-i="d_b">Digital experience for Brasil Mostra Japão, a Japanese cultural event.</p><div class="tg"><span>Event</span><span>Web</span></div><span class="go" data-i="go">Open</span></a>
+<a class="card" href="https://www.projetoentreelas.com.br" target="_blank" rel="noopener noreferrer"><img class="project-view" loading="lazy" decoding="async" src="https://draftcreative.com.br/work/entre-elas.jpg" alt=""><span class="kind" data-i="k_web">Website · Platform</span><h3>Entre Elas</h3><p data-i="d_e">Website of the Entre Elas project: free professional training for women in social vulnerability in the Federal District.</p><div class="tg"><span>Social Impact</span><span>UX</span></div><span class="go" data-i="go">Open</span></a>
+<a class="card" href="https://fotocidadedf.com.br" target="_blank" rel="noopener noreferrer"><img class="project-view" loading="lazy" decoding="async" src="https://draftcreative.com.br/work/foto-cidade.jpg" alt=""><span class="kind" data-i="k_web">Website · Platform</span><h3>Foto Cidade DF</h3><p data-i="d_p">Territorial mapping, cultural production and community communication platform for Sobradinho, Fercal and Grande Colorado (DF). PHP + MySQL + Vite.</p><div class="tg"><span>Photography</span><span>Community</span></div><span class="go" data-i="go">Open</span></a>
+<a class="card" href="https://fotografiabsb.vercel.app" target="_blank" rel="noopener noreferrer"><img class="project-view" loading="lazy" decoding="async" src="https://draftcreative.com.br/work/fotografia.jpg" alt=""><span class="kind" data-i="k_edu">Education</span><h3>Photography 60+</h3><p data-i="d_f">Eight-week photography course I created and taught for learners aged 60 and over.</p><div class="tg"><span>Education</span><span>React</span></div><span class="go" data-i="go">Open</span></a></div>
 </section>
 
 <section id="stack">
@@ -366,7 +384,9 @@ body{isolation:isolate}
     <div><h3>Core</h3><ul><li>HTML5 · CSS3 (Flexbox, Grid)</li><li>JavaScript ES6+ · TypeScript</li><li>React · Next.js · Tailwind CSS</li></ul></div>
     <div><h3>Web UI</h3><ul><li data-i="w1">Responsive design · Visual hierarchy</li><li data-i="w2">Interface composition</li><li data-i="w3">Web animation · Digital experiences</li></ul></div>
     <div><h3>UX / Design</h3><ul><li>Figma · Penpot · UXPin</li><li data-i="d1">Prototyping · UX research</li><li data-i="d2">Design systems</li></ul></div>
-    <div><h3>Creative Tech</h3><ul><li>Motion · 3D · VFX</li><li>WebGL · GLSL · Three.js</li><li data-i="codeMotion">Procedural animation · Canvas 2D</li><li data-i="particles">Particle systems · 3D projection</li><li data-i="ct">AI-assisted creative workflows</li></ul></div>
+    <div><h3>Creative Tech</h3><ul><li>Motion · 3D · VFX</li><li>WebGL · GLSL · Three.js</li><li data-i="codeMotion">Procedural animation · Canvas 2D</li><li data-i="particles">Particle systems · 3D projection</li></ul></div>
+<div><h3>Cloud / DevOps</h3><ul><li>Cloudflare Workers · Vercel</li><li>Git · GitHub Pages</li><li>GNU/Linux · PHP · MySQL</li><li>Vite · Node.js</li></ul></div>
+<div><h3 data-i="aistack">AI &amp; APIs</h3><ul><li data-i="ct">AI-assisted creative workflows</li><li data-i="agents">AI agents · Reusable skills</li><li data-i="multi">Multimodal APIs · Motyro</li><li data-i="media">Text · Image · Audio · Video</li></ul></div>
   </div>
 </section>
 
@@ -452,9 +472,9 @@ t1:"Montagem e configuração de computadores; depois web design e desenvolvimen
 s_lang:"Idiomas",l_pt:"Português · Nativo",l_es:"Espanhol · C1",l_en:"Inglês · B1",s_certs:"Credenciais e formação",deg:"Audiovisual e Cinema — Estudos de graduação não concluídos · Universidade Uninabuco Digital · 2021–2023",certs:"Formação complementar em audiovisual, jornalismo investigativo, checagem e IA.",certs_l:"Certificados e documentos comprobatórios",
 ct_h:"Vamos conversar",ct_p:"Entre em contato para conversarmos sobre oportunidades.",follow:"Seguir no GitHub",star:"★ Dar estrela no portfólio",linkedin_cta:"Conectar no LinkedIn ↗",registered:"Jornalista registrado",ai_cert:"Credenciais de formação em IA · 22 concluídas",linkedin_float:"Vamos conectar",cert_list_title:"Certificados de formação concluídos · 2026",cert_note:"O certificado Grok abre diretamente a verificação pública. Os demais links abrem a seção de certificações no LinkedIn até a confirmação das URLs individuais.",d_creator:"Kit portátil, sem dependências, para criar, auditar, validar e empacotar skills reutilizáveis para agentes de IA.",view_on_linkedin:"Ver no LinkedIn",verify_badge:"Verificar certificado"}};
 
-Object.assign(T.en,{draft_project:"I designed and built this multilingual studio site. Seven procedural sculptures transform into one another through particles, with interactive lighting and playback controls.",codeMotion:"Procedural animation · Canvas 2D",particles:"Particle systems · 3D projection"})
-Object.assign(T.pt,{draft_project:"Criei o design e desenvolvi o site trilíngue do estúdio. Sete esculturas procedurais se transformam por meio de partículas, com iluminação interativa e controles de reprodução.",codeMotion:"Animação procedural · Canvas 2D",particles:"Sistemas de partículas · Projeção 3D"})
-Object.assign(T.es,{draft_project:"Diseñé y desarrollé el sitio trilingüe del estudio. Siete esculturas procedurales se transforman mediante partículas, con iluminación interactiva y controles de reproducción.",codeMotion:"Animación procedural · Canvas 2D",particles:"Sistemas de partículas · Proyección 3D"})
+Object.assign(T.en,{aistack:"AI & APIs",agents:"AI agents · Reusable skills",multi:"Multimodal APIs · Motyro",media:"Text · Image · Audio · Video",draft_project:"I designed and built this multilingual studio site. Seven procedural sculptures transform into one another through particles, with interactive lighting and playback controls.",codeMotion:"Procedural animation · Canvas 2D",particles:"Particle systems · 3D projection"})
+Object.assign(T.pt,{aistack:"IA e APIs",agents:"Agentes de IA · Skills reutilizáveis",multi:"APIs multimodais · Motyro",media:"Texto · Imagem · Áudio · Vídeo",draft_project:"Criei o design e desenvolvi o site trilíngue do estúdio. Sete esculturas procedurais se transformam por meio de partículas, com iluminação interativa e controles de reprodução.",codeMotion:"Animação procedural · Canvas 2D",particles:"Sistemas de partículas · Projeção 3D"})
+Object.assign(T.es,{aistack:"IA y APIs",agents:"Agentes de IA · Skills reutilizables",multi:"APIs multimodales · Motyro",media:"Texto · Imagen · Audio · Vídeo",draft_project:"Diseñé y desarrollé el sitio trilingüe del estudio. Siete esculturas procedurales se transforman mediante partículas, con iluminación interactiva y controles de reproducción.",codeMotion:"Animación procedural · Canvas 2D",particles:"Sistemas de partículas · Proyección 3D"})
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const issuerButtons=Array.from(document.querySelectorAll('[data-issuer]'));function showIssuer(name){issuerButtons.forEach(button=>{const active=button.dataset.issuer===name;button.setAttribute('aria-pressed',String(active));document.getElementById(button.getAttribute('aria-controls')).hidden=!active;});}issuerButtons.forEach(button=>button.addEventListener('click',()=>showIssuer(button.dataset.issuer)));if(issuerButtons.length)showIssuer('claude');
 function setLang(language) {
@@ -527,7 +547,7 @@ if(bar) addEventListener('scroll',()=>{
  const root=document.documentElement,button=document.getElementById('kinetic-toggle')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let stop=reduce.matches,time=0,last=0,px=0,py=0,x=0,y=0,frame=0,colors
- const views=['loom','terrain','draft-canvas'].map(id=>{
+ const views=['loom','terrain'].map(id=>{
   const el=document.getElementById(id)
   return {el,ctx:el.getContext('2d'),inView:true}
  })
@@ -536,7 +556,7 @@ if(bar) addEventListener('scroll',()=>{
   colors=['--blue','--purple','--cv-cyan','--yellow','--bg','--ink'].map(key=>style.getPropertyValue(key).trim())
   requestDraw()
  }
- function paint(v){
+ function paint(v,id=0){
   const {el,ctx:g}=v,w=el.clientWidth,h=el.clientHeight
   if(!w||!h||!g)return
   const ratio=Math.min(devicePixelRatio||1,el.id==='terrain'?1:1.75)
@@ -559,10 +579,10 @@ if(bar) addEventListener('scroll',()=>{
    }
    return
   }
-  const draft=el.id==='draft-canvas'
-  const size=draft?h*.49:Math.min(w,h)*.435
-  g.translate(draft?w*.735:w*.5,draft?h*.5:h*.47)
-  if(!draft){
+  
+  const size=Math.min(w,h)*.435
+  g.translate(w*.5,h*.47)
+  {
    g.strokeStyle=blue;g.globalAlpha=.29;g.lineWidth=1
    g.setLineDash([2,6]);g.beginPath();g.arc(0,0,size*.99,0,tau);g.stroke();g.setLineDash([])
    for(let i=0;i<4;i++){
@@ -571,10 +591,11 @@ if(bar) addEventListener('scroll',()=>{
    }
    g.globalAlpha=1
   }
+  if(id)return sculpture(g,id,size)
   // Project a twisted bundle of superelliptic sections, sorted back to front.
   const pitch=.64+.28*sin(time*.55)+y*.3,roll=-.52+x*.28+scroll*.22
   const cp=cos(pitch),sp=sin(pitch),cr=cos(roll),sr=sin(roll)
-  const slices=[],count=draft?84:w<460?100:152
+  const slices=[],count=w<460?100:152
   for(let i=0;i<count;i++){
    const u=i*tau/count,twist=1.5*u+time*.42
    const a=u+time*.18,ca=cos(a),sa=sin(a),ct=cos(twist),st=sin(twist)
@@ -591,8 +612,8 @@ if(bar) addEventListener('scroll',()=>{
   }
   const trail=slices[Math.floor((time*.12%1)*count)].points[0]
   const spectrum=g.createLinearGradient(-size*.8,-size*.55,size*.8,size*.5)
-  spectrum.addColorStop(0,draft?'#ffbf83':cyan);spectrum.addColorStop(.38,draft?'#ff592c':blue);spectrum.addColorStop(.84,draft?'#ff7132':violet);spectrum.addColorStop(1,draft?'#ffbe82':blue)
-  g.fillStyle=draft?'#210e17':bg;g.lineJoin='round'
+  spectrum.addColorStop(0,cyan);spectrum.addColorStop(.38,blue);spectrum.addColorStop(.84,violet);spectrum.addColorStop(1,blue)
+  g.fillStyle=bg;g.lineJoin='round'
   for(const slice of slices.sort((a,b)=>a.z-b.z)){
    g.beginPath()
    for(const p of slice.points)g.lineTo(p[0],p[1])
@@ -602,7 +623,7 @@ if(bar) addEventListener('scroll',()=>{
    g.lineWidth=Math.max(1.15,size*.007);g.stroke()
   }
   g.globalAlpha=1
-  if(!draft){
+  {
    const a=time*.36-.74
    for(const [cx,cy,r] of [[...trail,4],[cos(a)*size*.99,sin(a)*size*.99,6]]){
     g.beginPath();g.arc(cx,cy,r,0,tau);g.fillStyle=gold;g.fill();g.strokeStyle=ink;g.lineWidth=1;g.stroke()
@@ -613,18 +634,143 @@ if(bar) addEventListener('scroll',()=>{
   const a=tau*i/40,curve=v=>Math.sign(v)*Math.abs(v)**.55
   return [.305*curve(cos(a)),.155*curve(sin(a))]
  })
+ const caption=document.getElementById('study'),prev=document.getElementById('prev-study'),next=document.getElementById('next-study')
+ let current=0,age=0,flight=null
+ function label(){
+  const [ai,back,forward]=({pt:['IA multimodal','Anterior','Próxima'],es:['IA multimodal','Anterior','Siguiente']}[root.lang.slice(0,2)]||['Multimodal AI','Previous','Next'])
+  caption.textContent='0'+(current+1)+' / '+['Creative Tech','UX/UI','Design','Front-end','DevOps',ai,'Motion'][current]
+  prev.setAttribute('aria-label',back);next.setAttribute('aria-label',forward)
+ }
+ function sculpture(g,id,size){
+  const [blue,purple,cyan,gold,bg,ink]=colors,t=time
+  g.save()
+  g.scale(size/100,size/100)
+  g.rotate(.09*sin(t*.65)+x*.18)
+  g.transform(1,y*.13,x*.1,1,0,0)
+  const grad=g.createLinearGradient(-77,-63,77,63)
+  ;[cyan,blue,purple,blue].forEach((c,i)=>grad.addColorStop(i/3,c))
+  g.lineJoin='round';g.lineCap='round'
+  function line(points,width=.75,color=grad,fill=false){
+   g.beginPath();for(const p of points)g.lineTo(...p)
+   if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+   g.strokeStyle=color;g.lineWidth=width;g.stroke()
+  }
+  function dot(a,b,r=2,c=gold){
+   g.beginPath();g.arc(a,b,r,0,tau);g.fillStyle=c;g.fill()
+  }
+  const range=(n,f)=>Array.from({length:n},(_,i)=>f(i/(n-1),i))
+  if(id===1){
+   g.transform(.93,-.21,.14,.86,0,0)
+   for(let i=14;i>=0;i--){
+    const k=i*(2+.46*sin(t))
+    g.save();g.translate(-k*.54+6,k-12)
+    g.beginPath();g.roundRect(-65,-49,130,98,7)
+    g.fillStyle=bg;g.fill();g.strokeStyle=grad;g.stroke();g.restore()
+   }
+   for(let j=0;j<3;j++)dot(-50+j*7,-52,1.7,j?blue:gold)
+   line([[-59,-44],[71,-44]])
+   for(let j=0;j<5;j++)line([[-49,j*9-30],[-24,j*9-30]],2)
+   for(let j=0;j<18;j++)line(range(48,u=>[-12+u*72,-16+11*sin(7*u+t+j*.12)+j*.85]))
+   g.translate(27+12*sin(t),20+7*cos(t))
+   line([[-21,-5],[21,-5],[21,5],[-21,5]],1,gold,bg)
+   line([[7,1],[25,14],[16,15],[12,23]],1,ink,gold)
+  }else if(id===2){
+   const h=74+15*sin(t)
+   const curve=(u,k)=>{const v=1-u;return [-72+144*u,41*(v**3-u**3)+3*v*u*h*(u-v)+k*25*sin(u*5+t)]}
+   for(let j=-23;j<=23;j++)line(range(85,u=>curve(u,j/23)),.55)
+   for(const s of [-1,1]){
+    const a=curve((s+1)/2,0),b=[24*s,h*s]
+    line([a,b],.8,ink);dot(...a,4);dot(...b,3,blue)
+   }
+   dot(...curve(.5+.5*sin(t),0),4)
+  }else if(id===3){
+   const d=sin(t*.93)*.95
+   for(let i=21;i>=0;i--){
+    g.save();g.translate((i-10)*d,i-10)
+    for(const s of [-1,1])line([[46*s,-42],[87*s,0],[46*s,42],[35*s,31],[65*s,0],[35*s,-31]],.8,i===0?ink:grad,bg)
+    line([[9,-61],[25,-61],[-9,61],[-25,61]],.9,i===0?gold:grad,bg)
+    g.restore()
+   }
+  }else if(id===4){
+   const path=a=>[75*cos(a),36*sin(2*a)+8*sin(a)*sin(t)]
+   const rings=range(150,u=>{
+    const a=u*tau,p=path(a),q=path(a+.01),b=Math.atan2(q[1]-p[1],q[0]-p[0])
+    const r=14+3*sin(6*a-t*3)
+    return [sin(a),range(26,v=>[p[0]+r*(cos(v*tau)*sin(b)+.32*sin(v*tau)*cos(b)),p[1]+r*(-cos(v*tau)*cos(b)+.32*sin(v*tau)*sin(b))])]
+   })
+   for(const [,ring] of rings.sort((a,b)=>a[0]-b[0]))line(ring,.9,grad,bg)
+   for(let i=0;i<3;i++)dot(...path(t+i*tau/3),3)
+  }else if(id===5){
+   const nodes=range(166,(u,i)=>{
+    const b=2*u-1,r=Math.sqrt(1-b*b),a=i*2.39996+t*.47,z=r*sin(a),k=75/(1-z*.19)
+    return [k*r*cos(a),k*b,z]
+   })
+   for(const [i,[a,b,z]] of nodes.entries()){
+    g.globalAlpha=.32+.24*z
+    for(let j=1;j<=21&&i+j<nodes.length;j++){
+     const [c,d,w]=nodes[i+j]
+     if((c-a)**2+(d-b)**2+4500*(w-z)**2<650)line([[a,b],[c,d]],.66)
+    }
+    g.globalAlpha=.7+.29*z;dot(a,b,1.65+z,sin(i*.09-t*2)>.94?gold:grad)
+   }
+  }else{
+   for(let i=0;i<55;i++){
+    const wave=u=>[172*u-86,Math.sin(u*Math.PI)*(40*sin(u*8+t*1.4+i*.064)+18*cos(u*15-t))+i*.63-17]
+    line(range(100,wave),.57)
+    if(i%18===0)dot(...wave(.5+.49*sin(t+i*.05)),2)
+   }
+  }
+  g.restore()
+ }
+ // Sample both rendered silhouettes once, then interpolate their points in screen space.
+ const tmp=document.createElement('canvas');tmp.width=tmp.height=200
+ const sampler=tmp.getContext('2d',{willReadFrequently:true})
+ function sample(v,id){
+  paint(v,id);sampler.clearRect(0,0,200,200);sampler.drawImage(v.el,0,0,200,200)
+  const data=sampler.getImageData(0,0,200,200).data,out=[]
+  sampler.fillStyle=colors[4];sampler.fillRect(0,0,1,1)
+  const bg=sampler.getImageData(0,0,1,1).data
+  for(let i=0;i<data.length;i+=4)if(data[i+3]>40&&Math.abs(data[i]-bg[0])+Math.abs(data[i+2]-bg[2])>38)out.push(i/4)
+  return out.length?out:[20100]
+ }
+ function change(step){
+  const dest=(current+step+7)%7,v=views[0]
+  flight=stop?null:{source:current,start:time,from:sample(v,current),to:sample(v,dest)}
+  current=dest;age=0;label();requestDraw()
+ }
+ prev.onclick=()=>change(-1);next.onclick=()=>change(1)
+ function show(v,dt){
+  if(!flight&&(age+=dt)>4.8)change(1)
+  if(!flight)return paint(v,current)
+  const {start,from,to}=flight,u=(time-start)/1.55
+  if(u>=1){flight=null;return paint(v,current)}
+  const g=v.ctx,w=v.el.width,h=v.el.height,p=u*u*(3-2*u),burst=sin(Math.PI*u)
+  if(u<.22||u>.78)paint(v,u<.22?flight.source:current)
+  g.setTransform(1,0,0,1,0,0)
+  const alpha=Math.min(1,u/.22,(1-u)/.22)
+  g.globalCompositeOperation='destination-out';g.globalAlpha=alpha;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'
+  g.globalAlpha=alpha*.88
+  for(let i=0;i<2600;i++){
+   const a=from[i*613%from.length],b=to[i*997%to.length],r=burst*(9+i%48),angle=i*2.4+p*3
+   g.fillStyle=colors[i%37===0?3:i%3]
+   const s=w*(i%37===0?.006:.003)
+   g.fillRect(((a%200)*(1-p)+(b%200)*p+r*cos(angle))*w/200,((a/200|0)*(1-p)+(b/200|0)*p+r*sin(angle))*h/200,s,s)
+  }
+  g.globalAlpha=1
+ }
  function tick(now){
   frame=0
   if(document.hidden)return
   if(stop||now-last>=32){
-   if(!stop){time+=Math.min(55,now-last)/1000;x+=(px-x)*.075;y+=(py-y)*.075}
+   const dt=stop?0:Math.min(55,now-last)/1000; if(!stop){time+=dt;x+=(px-x)*.075;y+=(py-y)*.075}
    last=now
-   for(const v of views)if(v.inView)paint(v)
+   for(const v of views)if(v.inView)v===views[0]?show(v,dt):paint(v)
   }
   if(!stop)requestDraw()
  }
  function requestDraw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
  function update(){
+  label();if(stop)flight=null
   root.classList.toggle('still',stop)
   button.textContent=stop?'▶':'Ⅱ'
   button.setAttribute('aria-pressed',String(!stop))
