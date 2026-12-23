@@ -249,9 +249,45 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
 @media(max-width:950px){#path .certificate-list ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#path .path-details{grid-template-columns:1fr;gap:2.5rem}#path .tl{margin-bottom:2.5rem}}
 @media(max-width:520px){#path .certificate-list ul{grid-template-columns:1fr}#path .certificate-list .certificate-item{min-height:0}}
-#path .issuer-tabs{display:flex;gap:.75rem;flex-wrap:wrap;margin:0 0 1.5rem}#path .issuer-tabs button{display:flex;align-items:center;gap:.85rem;flex:1 1 230px;min-width:0;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--mute);border-radius:10px;padding:1rem;font:700 1.35rem/1.2 var(--d);cursor:pointer}#path .issuer-tabs button[aria-pressed=true]{border-color:var(--blue);background:var(--card);box-shadow:inset 0 -3px var(--blue)}#path .issuer-tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#path .issuer-tabs img{background:white;border-radius:5px;object-fit:contain}#path .issuer-tabs small{display:block;font:400 .95rem/1.4 var(--b,serif);color:var(--mute);margin-top:.2rem}#path .issuer-tabs b{margin-left:auto;color:var(--blue)}#path .issuer-panel[hidden]{display:none!important}#path .issuer-panel ul{grid-template-columns:repeat(2,minmax(0,1fr))}#path .issuer-panel .certificate-item{min-height:0;padding:1.25rem;gap:.7rem}#path .issuer-panel .certificate-copy strong{font-size:1.4rem}@media(max-width:600px){#path .issuer-panel ul{grid-template-columns:1fr}#path .issuer-tabs button{flex-basis:100%}}#path .issuer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#path .issuer-tabs button{font-size:1.1rem;padding:.85rem;gap:.6rem}#path .issuer-tabs button span{min-width:0;overflow-wrap:anywhere}#path .issuer-tabs button small{font-size:.85rem}@media(max-width:850px){#path .issuer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#path .issuer-tabs{grid-template-columns:1fr}}</style>
+#path .issuer-tabs{display:flex;gap:.75rem;flex-wrap:wrap;margin:0 0 1.5rem}#path .issuer-tabs button{display:flex;align-items:center;gap:.85rem;flex:1 1 230px;min-width:0;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--mute);border-radius:10px;padding:1rem;font:700 1.35rem/1.2 var(--d);cursor:pointer}#path .issuer-tabs button[aria-pressed=true]{border-color:var(--blue);background:var(--card);box-shadow:inset 0 -3px var(--blue)}#path .issuer-tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#path .issuer-tabs img{background:white;border-radius:5px;object-fit:contain}#path .issuer-tabs small{display:block;font:400 .95rem/1.4 var(--b,serif);color:var(--mute);margin-top:.2rem}#path .issuer-tabs b{margin-left:auto;color:var(--blue)}#path .issuer-panel[hidden]{display:none!important}#path .issuer-panel ul{grid-template-columns:repeat(2,minmax(0,1fr))}#path .issuer-panel .certificate-item{min-height:0;padding:1.25rem;gap:.7rem}#path .issuer-panel .certificate-copy strong{font-size:1.4rem}@media(max-width:600px){#path .issuer-panel ul{grid-template-columns:1fr}#path .issuer-tabs button{flex-basis:100%}}#path .issuer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#path .issuer-tabs button{font-size:1.1rem;padding:.85rem;gap:.6rem}#path .issuer-tabs button span{min-width:0;overflow-wrap:anywhere}#path .issuer-tabs button small{font-size:.85rem}@media(max-width:850px){#path .issuer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#path .issuer-tabs{grid-template-columns:1fr}}/* Daniel Rodrigues — generative studies */
+#top .hero-network{opacity:.26}
+#top .sculpture{position:absolute;right:1.5vw;top:50%;width:min(48vw,79vh);aspect-ratio:1;transform:translateY(-48%);isolation:isolate}
+.sculpture canvas,.draft-window canvas,.terrain{display:block;width:100%;height:100%;pointer-events:none}
+.sculpture canvas{position:absolute;inset:0}
+#top .sculpture figcaption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:13px;align-items:center;white-space:nowrap;color:var(--mute);font:600 .72rem/1.2 monospace;letter-spacing:.1em}
+#kinetic-toggle{display:grid;place-items:center;background:var(--card);color:var(--ink);width:40px;height:40px;cursor:pointer;border:1px solid var(--ink);border-radius:50%;font:700 1rem/1 sans-serif}
+#kinetic-toggle:hover{background:var(--yellow);color:#081629}
+html.still *,html.still *:before,html.still *:after{animation-play-state:paused!important}
+.terrain{position:fixed;bottom:0;left:0;height:45vh;z-index:-1;opacity:.18}
+body{isolation:isolate}
+#sites .draft-case{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(1rem,4vw,4rem);align-items:center}
+.draft-case h3{font-size:clamp(2.2rem,4vw,4rem);margin:.7rem 0}
+.draft-case .tg{margin:1rem 0}
+.draft-window{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 68% 42%,#432149,#100e18 80%);aspect-ratio:2.12;border-radius:5px;overflow:hidden}
+.draft-window canvas{position:absolute;inset:0}
+.draft-window img{width:41%;position:absolute;left:7%;height:auto}
+@media(min-width:961px){
+ header#top .role,header#top .sub,header#top .cta{max-width:46vw}
+ header#top h1{font-size:clamp(74px,9.6vw,160px);width:min-content;line-height:.9}
+ #top .cta{gap:9px}
+}
+@media(max-width:960px){
+ header#top{padding:135px 5vw 35px;min-height:auto}
+ header#top h1{font-size:clamp(3.1rem,12vw,6.5rem)}
+ #top .sculpture{position:relative;transform:none;right:auto;top:auto;width:min(88vw,410px);margin:10px auto 0}
+ #top .sculpture figcaption{bottom:-10px}
+}
+@media(max-width:700px){
+ #sites .draft-case{grid-template-columns:1fr}
+ .draft-window{grid-row:1}
+ header#top .btn{padding:.64rem .87rem}
+ header#top .role{font-size:1rem}
+}
+
+</style>
 </head>
 <body>
+<canvas class="terrain" id="terrain" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div id="bar"></div>
 <nav>
@@ -285,9 +321,10 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
     <a class="btn mag" href="https://github.com/iwerry" target="_blank" rel="noopener">GitHub ↗</a><a class="btn mag" href="https://www.linkedin.com/in/danielrodrigues-ux/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
   
+<figure class="sculpture"><canvas id="loom" aria-hidden="true"></canvas><figcaption><span>01 / CANVAS 2D</span><button type="button" id="kinetic-toggle" aria-label="Pause animations">Ⅱ</button></figcaption></figure>
 </header>
 
-<div class="mq" aria-hidden="true"><div id="mq"><span>UX/UI</span><span>Front-End</span><span>React</span><span>TypeScript</span><span>Motion</span><span>Design Systems</span><span>Figma</span><span>Creative Tech</span><span>AI Skills</span><span>UX/UI</span><span>Front-End</span><span>React</span><span>TypeScript</span><span>Motion</span><span>Design Systems</span><span>Figma</span><span>Creative Tech</span><span>AI Skills</span></div></div>
+<div class="mq" aria-hidden="true"><div id="mq"><span>UX/UI</span><span>Front-End</span><span>React</span><span>TypeScript</span><span>Motion</span><span>Design Systems</span><span>Figma</span><span>Creative Tech</span><span>Canvas 2D</span><span>AI Skills</span><span>UX/UI</span><span>Front-End</span><span>React</span><span>TypeScript</span><span>Motion</span><span>Design Systems</span><span>Figma</span><span>Creative Tech</span><span>Canvas 2D</span><span>AI Skills</span></div></div>
 
 <section id="about">
   <h2 class="rv" data-i="n_about">About</h2>
@@ -310,7 +347,14 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
 <a class="card skill-card" href="https://github.com/iwerry/linkedin-skills-pro" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile Optimizer — open GitHub repository"><span class="kind" data-i="k_ai">AI · Skill / Engine</span><h3>LinkedIn Profile Optimizer</h3><p data-i="d_link">A recruiter-focused profile skill for improving headlines, experience stories and standardized LinkedIn skill choices.</p><div class="tg"><span>Career</span><span>Profile</span><span>SEO</span></div><span class="go" data-i="go">Open</span></a>
 <a class="card skill-card" href="https://github.com/iwerry/jornalism.skill" target="_blank" rel="noopener noreferrer" aria-label="Investigative Journalism Skill — open GitHub repository"><span class="kind" data-i="k_ai">AI · Skill / Engine</span><h3>Investigative Journalism Skill</h3><p data-i="d_j">A research framework for OSINT, source verification, fact-checking, geolocation, data journalism and journalist safety.</p><div class="tg"><span>OSINT</span><span>Fact-check</span><span>Evidence</span></div><span class="go" data-i="go">Open</span></a></div>
   <h3 class="sub2 rv" data-i="s_sites">Sites &amp; Platforms</h3>
-  <div class="grid" id="sites"><a class="card" href="https://brasilmostrajapao.com.br" target="_blank" rel="noopener noreferrer" aria-label="Brasil Mostra Japão: Digital experience for Brasil Mostra Japão, a Japanese cultural event."><span class="kind" data-i="k_web">Website · Platform</span><h3>Brasil Mostra Japão</h3><p data-i="d_b">Digital experience for Brasil Mostra Japão, a Japanese cultural event.</p><div class="tg"><span>Event</span><span>Web</span></div><span class="go" data-i="go">Open</span></a>
+  <div class="grid" id="sites">
+<a class="card draft-case" href="https://draftcreative.com.br/" target="_blank" rel="noopener noreferrer">
+<div><span class="kind" data-i="k_web">Website · Platform</span><h3>Draft Creative Studio</h3>
+<p data-i="draft_project">I designed and built this multilingual studio site. Seven procedural sculptures transform into one another through particles, with interactive lighting and playback controls.</p>
+<div class="tg"><span>JavaScript</span><span>Canvas 2D</span><span>UX/UI</span></div>
+<span class="go" data-i="go">Open</span></div>
+<div class="draft-window" aria-hidden="true"><canvas id="draft-canvas"></canvas><img src="draft-mark.svg" width="278" height="66" alt=""></div></a>
+<a class="card" href="https://brasilmostrajapao.com.br" target="_blank" rel="noopener noreferrer" aria-label="Brasil Mostra Japão: Digital experience for Brasil Mostra Japão, a Japanese cultural event."><span class="kind" data-i="k_web">Website · Platform</span><h3>Brasil Mostra Japão</h3><p data-i="d_b">Digital experience for Brasil Mostra Japão, a Japanese cultural event.</p><div class="tg"><span>Event</span><span>Web</span></div><span class="go" data-i="go">Open</span></a>
 <a class="card" href="https://www.projetoentreelas.com.br" target="_blank" rel="noopener noreferrer" aria-label="Entre Elas: Website of the Entre Elas project: free professional training for women in social vulnerability in the Federal District."><span class="kind" data-i="k_web">Website · Platform</span><h3>Entre Elas</h3><p data-i="d_e">Website of the Entre Elas project: free professional training for women in social vulnerability in the Federal District.</p><div class="tg"><span>Social Impact</span><span>UX</span></div><span class="go" data-i="go">Open</span></a>
 <a class="card" href="https://fotocidadedf.com.br" target="_blank" rel="noopener noreferrer" aria-label="Foto Cidade DF: Territorial mapping, cultural production and community communication platform for Sobradinho, Fercal and Grande Colorado (DF). PHP + MySQL + Vite."><span class="kind" data-i="k_web">Website · Platform</span><h3>Foto Cidade DF</h3><p data-i="d_p">Territorial mapping, cultural production and community communication platform for Sobradinho, Fercal and Grande Colorado (DF). PHP + MySQL + Vite.</p><div class="tg"><span>Photography</span><span>Community</span></div><span class="go" data-i="go">Open</span></a>
 <a class="card" href="https://fotografiabsb.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Photography 60+: Eight-week photography course I created and taught for learners aged 60 and over."><span class="kind" data-i="k_edu">Education</span><h3>Photography 60+</h3><p data-i="d_f">Eight-week photography course I created and taught for learners aged 60 and over.</p><div class="tg"><span>Education</span><span>React</span></div><span class="go" data-i="go">Open</span></a></div>
@@ -322,7 +366,7 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
     <div><h3>Core</h3><ul><li>HTML5 · CSS3 (Flexbox, Grid)</li><li>JavaScript ES6+ · TypeScript</li><li>React · Next.js · Tailwind CSS</li></ul></div>
     <div><h3>Web UI</h3><ul><li data-i="w1">Responsive design · Visual hierarchy</li><li data-i="w2">Interface composition</li><li data-i="w3">Web animation · Digital experiences</li></ul></div>
     <div><h3>UX / Design</h3><ul><li>Figma · Penpot · UXPin</li><li data-i="d1">Prototyping · UX research</li><li data-i="d2">Design systems</li></ul></div>
-    <div><h3>Creative Tech</h3><ul><li>Motion · 3D · VFX</li><li>WebGL · GLSL · Three.js</li><li data-i="ct">AI-assisted creative workflows</li></ul></div>
+    <div><h3>Creative Tech</h3><ul><li>Motion · 3D · VFX</li><li>WebGL · GLSL · Three.js</li><li data-i="codeMotion">Procedural animation · Canvas 2D</li><li data-i="particles">Particle systems · 3D projection</li><li data-i="ct">AI-assisted creative workflows</li></ul></div>
   </div>
 </section>
 
@@ -408,6 +452,9 @@ t1:"Montagem e configuração de computadores; depois web design e desenvolvimen
 s_lang:"Idiomas",l_pt:"Português · Nativo",l_es:"Espanhol · C1",l_en:"Inglês · B1",s_certs:"Credenciais e formação",deg:"Audiovisual e Cinema — Estudos de graduação não concluídos · Universidade Uninabuco Digital · 2021–2023",certs:"Formação complementar em audiovisual, jornalismo investigativo, checagem e IA.",certs_l:"Certificados e documentos comprobatórios",
 ct_h:"Vamos conversar",ct_p:"Entre em contato para conversarmos sobre oportunidades.",follow:"Seguir no GitHub",star:"★ Dar estrela no portfólio",linkedin_cta:"Conectar no LinkedIn ↗",registered:"Jornalista registrado",ai_cert:"Credenciais de formação em IA · 22 concluídas",linkedin_float:"Vamos conectar",cert_list_title:"Certificados de formação concluídos · 2026",cert_note:"O certificado Grok abre diretamente a verificação pública. Os demais links abrem a seção de certificações no LinkedIn até a confirmação das URLs individuais.",d_creator:"Kit portátil, sem dependências, para criar, auditar, validar e empacotar skills reutilizáveis para agentes de IA.",view_on_linkedin:"Ver no LinkedIn",verify_badge:"Verificar certificado"}};
 
+Object.assign(T.en,{draft_project:"I designed and built this multilingual studio site. Seven procedural sculptures transform into one another through particles, with interactive lighting and playback controls.",codeMotion:"Procedural animation · Canvas 2D",particles:"Particle systems · 3D projection"})
+Object.assign(T.pt,{draft_project:"Criei o design e desenvolvi o site trilíngue do estúdio. Sete esculturas procedurais se transformam por meio de partículas, com iluminação interativa e controles de reprodução.",codeMotion:"Animação procedural · Canvas 2D",particles:"Sistemas de partículas · Projeção 3D"})
+Object.assign(T.es,{draft_project:"Diseñé y desarrollé el sitio trilingüe del estudio. Siete esculturas procedurales se transforman mediante partículas, con iluminación interactiva y controles de reproducción.",codeMotion:"Animación procedural · Canvas 2D",particles:"Sistemas de partículas · Proyección 3D"})
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const issuerButtons=Array.from(document.querySelectorAll('[data-issuer]'));function showIssuer(name){issuerButtons.forEach(button=>{const active=button.dataset.issuer===name;button.setAttribute('aria-pressed',String(active));document.getElementById(button.getAttribute('aria-controls')).hidden=!active;});}issuerButtons.forEach(button=>button.addEventListener('click',()=>showIssuer(button.dataset.issuer)));if(issuerButtons.length)showIssuer('claude');
 function setLang(language) {
@@ -418,13 +465,13 @@ function setLang(language) {
     const key = element.getAttribute('data-i');
     if (Object.prototype.hasOwnProperty.call(copy,key)) element.textContent = copy[key];
   });
-  $('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+  $$('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
   const levels={
     en:{pt:'Native proficiency',es:'Advanced · CEFR C1',en:'Intermediate · CEFR B1'},
     pt:{pt:'Língua materna',es:'Avançado · QECR C1',en:'Intermediário · QECR B1'},
     es:{pt:'Lengua materna',es:'Avanzado · MCER C1',en:'Intermedio · MCER B1'}
   };
-  $('[data-lang-level]').forEach(node => {node.textContent=levels[lang][node.dataset.langLevel]});
+  $$('[data-lang-level]').forEach(node => {node.textContent=levels[lang][node.dataset.langLevel]});
   try {localStorage.setItem('lang', lang);} catch (_) {}
 }
 $$('[data-lang]').forEach(button => button.addEventListener('click',()=>setLang(button.dataset.lang)));
@@ -472,6 +519,132 @@ if(bar) addEventListener('scroll',()=>{
     nodes.appendChild(dot);
   }
 })();
+
+</script>
+<script>
+;(()=>{
+ const tau=Math.PI*2,{sin,cos}=Math
+ const root=document.documentElement,button=document.getElementById('kinetic-toggle')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let stop=reduce.matches,time=0,last=0,px=0,py=0,x=0,y=0,frame=0,colors
+ const views=['loom','terrain','draft-canvas'].map(id=>{
+  const el=document.getElementById(id)
+  return {el,ctx:el.getContext('2d'),inView:true}
+ })
+ function tint(){
+  const style=getComputedStyle(root)
+  colors=['--blue','--purple','--cv-cyan','--yellow','--bg','--ink'].map(key=>style.getPropertyValue(key).trim())
+  requestDraw()
+ }
+ function paint(v){
+  const {el,ctx:g}=v,w=el.clientWidth,h=el.clientHeight
+  if(!w||!h||!g)return
+  const ratio=Math.min(devicePixelRatio||1,el.id==='terrain'?1:1.75)
+  if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)}
+  g.setTransform(ratio,0,0,ratio,0,0)
+  g.clearRect(0,0,w,h)
+  const [blue,violet,cyan,gold,bg,ink]=colors
+  const scroll=stop?0:scrollY/Math.max(innerHeight,1)
+  if(el.id==='terrain'){
+   const grad=g.createLinearGradient(0,0,w,0)
+   grad.addColorStop(0,violet);grad.addColorStop(.44,blue);grad.addColorStop(1,cyan)
+   g.strokeStyle=grad;g.lineWidth=.85
+   for(let i=0;i<17;i++){
+    g.beginPath()
+    for(let j=0;j<=90;j++){
+     const u=j/90
+     g.lineTo(w*u,h*(.47+i*.033+.16*sin(u*7+time*.46+i*.08+scroll)+.11*cos(u*10-time*.31-i*.1)))
+    }
+    g.stroke()
+   }
+   return
+  }
+  const draft=el.id==='draft-canvas'
+  const size=draft?h*.49:Math.min(w,h)*.435
+  g.translate(draft?w*.735:w*.5,draft?h*.5:h*.47)
+  if(!draft){
+   g.strokeStyle=blue;g.globalAlpha=.29;g.lineWidth=1
+   g.setLineDash([2,6]);g.beginPath();g.arc(0,0,size*.99,0,tau);g.stroke();g.setLineDash([])
+   for(let i=0;i<4;i++){
+    const a=i*tau/4
+    g.beginPath();g.moveTo(cos(a)*size*.95,sin(a)*size*.95);g.lineTo(cos(a)*size*1.03,sin(a)*size*1.03);g.stroke()
+   }
+   g.globalAlpha=1
+  }
+  // Project a twisted bundle of superelliptic sections, sorted back to front.
+  const pitch=.64+.28*sin(time*.55)+y*.3,roll=-.52+x*.28+scroll*.22
+  const cp=cos(pitch),sp=sin(pitch),cr=cos(roll),sr=sin(roll)
+  const slices=[],count=draft?84:w<460?100:152
+  for(let i=0;i<count;i++){
+   const u=i*tau/count,twist=1.5*u+time*.42
+   const a=u+time*.18,ca=cos(a),sa=sin(a),ct=cos(twist),st=sin(twist)
+   const radius=.595+.074*sin(u*3+time*.47)
+   const z0=.206*sin(u*3+time*.47+.85)
+   const points=[]
+   for(const [m,n] of section){
+    const r=radius+m*ct-n*st,z=z0+m*st+n*ct
+    const X=r*ca,Y=r*sa*cp-z*sp,Z=r*sa*sp+z*cp
+    const k=size*3.9/(4.35-Z)
+    points.push([(X*cr-Y*sr)*k,(X*sr+Y*cr)*k])
+   }
+   slices.push({points,z:radius*sa*sp+z0*cp,i})
+  }
+  const trail=slices[Math.floor((time*.12%1)*count)].points[0]
+  const spectrum=g.createLinearGradient(-size*.8,-size*.55,size*.8,size*.5)
+  spectrum.addColorStop(0,draft?'#ffbf83':cyan);spectrum.addColorStop(.38,draft?'#ff592c':blue);spectrum.addColorStop(.84,draft?'#ff7132':violet);spectrum.addColorStop(1,draft?'#ffbe82':blue)
+  g.fillStyle=draft?'#210e17':bg;g.lineJoin='round'
+  for(const slice of slices.sort((a,b)=>a.z-b.z)){
+   g.beginPath()
+   for(const p of slice.points)g.lineTo(p[0],p[1])
+   g.closePath();g.globalAlpha=.96;g.fill()
+   g.globalAlpha=Math.min(1,.75+slice.z*.34)
+   g.strokeStyle=slice.i===Math.floor((time*.12%1)*count)?gold:spectrum
+   g.lineWidth=Math.max(1.15,size*.007);g.stroke()
+  }
+  g.globalAlpha=1
+  if(!draft){
+   const a=time*.36-.74
+   for(const [cx,cy,r] of [[...trail,4],[cos(a)*size*.99,sin(a)*size*.99,6]]){
+    g.beginPath();g.arc(cx,cy,r,0,tau);g.fillStyle=gold;g.fill();g.strokeStyle=ink;g.lineWidth=1;g.stroke()
+   }
+  }
+ }
+ const section=Array.from({length:40},(_,i)=>{
+  const a=tau*i/40,curve=v=>Math.sign(v)*Math.abs(v)**.55
+  return [.305*curve(cos(a)),.155*curve(sin(a))]
+ })
+ function tick(now){
+  frame=0
+  if(document.hidden)return
+  if(stop||now-last>=32){
+   if(!stop){time+=Math.min(55,now-last)/1000;x+=(px-x)*.075;y+=(py-y)*.075}
+   last=now
+   for(const v of views)if(v.inView)paint(v)
+  }
+  if(!stop)requestDraw()
+ }
+ function requestDraw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
+ function update(){
+  root.classList.toggle('still',stop)
+  button.textContent=stop?'▶':'Ⅱ'
+  button.setAttribute('aria-pressed',String(!stop))
+  button.setAttribute('aria-label',({'pt-BR':['Reproduzir animações','Pausar animações'],es:['Reproducir animaciones','Pausar animaciones']}[root.lang]||['Play animations','Pause animations'])[stop?0:1])
+  requestDraw()
+ }
+ button.onclick=()=>{stop=!stop;update()}
+ reduce.addEventListener('change',()=>{stop=reduce.matches;update()})
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',tint)
+ new MutationObserver(()=>{tint();update()}).observe(root,{attributes:true,attributeFilter:['lang','data-t']})
+ const observer=new IntersectionObserver(entries=>{
+  for(const item of entries)views.find(v=>v.el===item.target).inView=item.isIntersecting
+  requestDraw()
+ })
+ for(const v of views)observer.observe(v.el)
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5}},{passive:true})
+ addEventListener('resize',requestDraw)
+ document.addEventListener('visibilitychange',requestDraw)
+ tint();update()
+})()
 
 </script>
 </body>
