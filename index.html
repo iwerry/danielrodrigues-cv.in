@@ -285,7 +285,8 @@ body{isolation:isolate}
 }
 
 #top .sculpture figcaption{gap:5px;color:var(--ink);letter-spacing:.03em}
-#study{width:18ch;font-size:clamp(10px,2.7vw,12px)}
+#sites,#stack{scroll-margin-top:125px}
+#study{width:18ch;letter-spacing:0;font-size:clamp(10px,2.7vw,12px)}
 #sites{grid-template-columns:repeat(2,minmax(0,1fr))}
 #sites .card{padding:clamp(1rem,2vw,1.65rem);min-width:0}
 #sites .card:not(.draft-case) .tg{margin-top:auto;padding-top:.6rem}
@@ -301,7 +302,7 @@ body{isolation:isolate}
 @media(max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#sites{grid-template-columns:1fr}#sites .draft-case{gap:1.25rem}}
 @media(max-width:560px){.stack{grid-template-columns:1fr;gap:1.5rem}}
-@media(max-width:360px){#top .sculpture figcaption{gap:2px}#study{width:16ch}}
+@media(max-width:360px){#top .sculpture figcaption{gap:2px}#study{width:18ch;font-size:10px}}
 </style>
 </head>
 <body>
