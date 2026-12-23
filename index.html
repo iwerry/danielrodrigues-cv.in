@@ -69,9 +69,20 @@ h2{font:900 clamp(2.8rem,8vw,6rem)/.9 var(--d);text-transform:uppercase;margin-b
 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.35),transparent 60%);transform:translateX(-100%);transition:transform .8s}
 .ph:hover:after{transform:translateX(100%)}
 .about p{max-width:60ch;margin-bottom:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
-.chips li{list-style:none;background:var(--soft);padding:.2rem .9rem;border-radius:99px;font-size:1rem;transition:transform .2s,background .2s,color .2s}
-.chips li:hover{background:var(--blue);color:#fff;transform:translateY(-3px) rotate(-2deg)}
+.about>div{min-width:0}
+.about>div:has(.chips){container-type:inline-size}
+.chips{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1.55rem 0 0;padding:0}
+.chips li{display:flex;align-items:center;gap:.7rem;min-height:64px;padding:.75rem;border-radius:9px;border:1px solid color-mix(in srgb,var(--blue) 42%,var(--card));background:var(--card);color:var(--ink);font:700 1.075rem/1.1 var(--d);letter-spacing:.025em;text-transform:uppercase;transition:border-color .2s,background .2s}
+.chips svg{flex:none;color:color-mix(in srgb,var(--blue) 80%,var(--ink));width:25px;height:25px}
+@container (min-width:610px){
+ .chips{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .chips li{flex-direction:column;align-items:flex-start;padding:1rem .8rem;gap:.9rem;min-height:110px;text-wrap:balance}
+ .chips svg{width:28px;height:28px}
+}
+@container (max-width:365px){.chips li{padding:.65rem .48rem;gap:.45rem;font-size:.98rem}.chips svg{width:21px;height:21px}}
+@media(hover:hover){.chips li:hover{border-color:var(--blue);background:var(--soft)}}
+
+
 @media(max-width:760px){.about{grid-template-columns:1fr}.ph{max-width:260px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.4rem}
 .card{position:relative;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:1.6rem;text-decoration:none;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s,box-shadow .3s;overflow:hidden}
@@ -179,7 +190,7 @@ header#top .hint{right:clamp(20px,5vw,64px);bottom:26px;left:auto;max-width:270p
 #top h1{background:linear-gradient(108deg,var(--blue) 12%,var(--purple) 70%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
 .mq{background:linear-gradient(95deg,var(--blue),var(--purple))}
-.chips li:nth-child(3n){background:color-mix(in srgb,var(--yellow) 30%,var(--soft))}
+
 .card:nth-child(3n):hover{box-shadow:8px 8px 0 var(--purple)}
 .go{color:var(--blue)}
 .credential{padding:.8rem 1rem;border-left:3px solid var(--yellow);background:var(--card);margin:.7rem 0}
@@ -351,7 +362,7 @@ body{isolation:isolate}
     <div class="ph rv"><img src="https://github.com/iwerry.png?size=600" alt="Daniel Rodrigues" width="480" height="600" decoding="async" loading="lazy"></div>
     <div class="rv">
       <p data-i="a1">I design responsive web experiences and digital interfaces, connecting UX/UI, visual systems and front-end implementation with React, TypeScript, JavaScript, HTML and CSS.</p><p data-i="a2">At Draft Creative Studio (2016–present), I work across web design, digital interfaces and multidisciplinary creative production. Audiovisual storytelling, motion and AI workflows with Claude and Higgsfield complement my design and development practice.</p>
-      <ul class="chips" id="chips"><li>Visual Design</li><li>Responsive Design</li><li>Figma / Penpot</li><li>UX Research</li><li>Prototyping</li><li>Design Systems</li><li>AI Skills + MCP</li><li>Motion Design</li><li>3D</li><li>Creative Technology</li></ul>
+      <ul class="chips" id="chips"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 12 12 21 2 12Z M12 3V21 M3 12H21"/></svg>Visual Design</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M11 17H2V4H22V8 M7 17V21 M4 21H11 M15 10H22V22H15Z M18 19H19"/></svg>Responsive Design</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21 6 10 16 3 21 8 14 18Z M3 21 10 14 M10 14a2 2 0 1 0 0-4 2 2 0 1 0 0 4 M13 5 19 11"/></svg>Figma / Penpot</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15 22 22 M7 12Q10 9 13 12 M10 7v1"/></svg>UX Research</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3H10V10H3Z M14 14H21V21H14Z M10 6H18V11 M15 8 18 11 21 8"/></svg>Prototyping</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 22 7 12 12 2 7Z M2 12 12 17 22 12 M2 17 12 22 22 17"/></svg>Design Systems</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2Q11 10 19 11Q11 12 10 21Q9 12 1 11Q9 10 10 2Z M19 2V7 M16.5 4.5H21.5 M19 16V22 M16 19H22"/></svg>AI Skills + MCP</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4 22 12 10 20Z M3 8H7 M1 12H7 M3 16H7"/></svg>Motion Design</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22"/></svg>3D</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17C7 17 7 7 12 7S17 17 22 17 M2 11C7 11 7 21 12 21S17 11 22 11 M18 2V7 M15.5 4.5H20.5"/></svg>Creative Technology</li></ul>
     </div>
   </div>
 </section>
