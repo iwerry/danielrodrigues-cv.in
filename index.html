@@ -575,8 +575,9 @@ if(bar) addEventListener('scroll',()=>{
   if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)}
   g.setTransform(ratio,0,0,ratio,0,0)
   g.clearRect(0,0,w,h)
+  if(id===-1)return
   const [blue,violet,cyan,gold,bg,ink]=colors
-  const scroll=stop?0:scrollY/Math.max(innerHeight,1)
+  const scroll=reduce.matches?0:scrollY/Math.max(innerHeight,1)
   if(el.id==='terrain'){
    const grad=g.createLinearGradient(0,0,w,0)
    grad.addColorStop(0,violet);grad.addColorStop(.44,blue);grad.addColorStop(1,cyan)
@@ -585,7 +586,7 @@ if(bar) addEventListener('scroll',()=>{
     g.beginPath()
     for(let j=0;j<=90;j++){
      const u=j/90
-     g.lineTo(w*u,h*(.47+i*.033+.16*sin(u*7+time*.46+i*.08+scroll)+.11*cos(u*10-time*.31-i*.1)))
+     g.lineTo(w*u,h*(.47+i*.033+.16*sin(u*7+clock*.46+i*.08+scroll)+.11*cos(u*10-clock*.31-i*.1)))
     }
     g.stroke()
    }
@@ -745,28 +746,67 @@ if(bar) addEventListener('scroll',()=>{
   for(let i=0;i<data.length;i+=4)if(data[i+3]>40&&Math.abs(data[i]-bg[0])+Math.abs(data[i+2]-bg[2])>38)out.push(i/4)
   return out.length?out:[20100]
  }
+ // A single field of particles, with a staggered arrival and a curved path per point.
+ const ease=n=>n<=0?0:n>=1?1:n*n*(3-2*n)
+ const field=Array.from({length:3200},(_,i)=>{
+  const angle=i*2.39996323,r=97*Math.sqrt((i+.5)/3200)
+  return {x:100+r*cos(angle),y:100+r*sin(angle),delay:(i*137%317)/317,
+   bend:sin(i*73.31),depth:(i*71%229)/229,channel:i%61===0?3:i%3}
+ })
+ let clock=0,opening=!stop
+ function begin(v,source,dest){
+  const intro=source===null
+  return {source,elapsed:0,duration:intro?2.65:1.95,
+   from:intro?null:sample(v,source),to:sample(v,dest)}
+ }
  function change(step){
+  opening=false
   const dest=(current+step+7)%7,v=views[0]
-  flight=stop?null:{source:current,start:time,from:sample(v,current),to:sample(v,dest)}
+  flight=stop?null:begin(v,current,dest)
   current=dest;age=0;label();requestDraw()
  }
  prev.onclick=()=>change(-1);next.onclick=()=>change(1)
  function show(v,dt){
-  if(!flight&&(age+=dt)>4.8)change(1)
+  if(!v.el.clientWidth||!v.el.clientHeight)return
+  if(opening){
+   opening=false
+   if(!stop)flight=begin(v,null,current)
+  }else if(flight)flight.elapsed+=dt
+  else if((age+=dt)>=4.8)change(1)
   if(!flight)return paint(v,current)
-  const {start,from,to}=flight,u=(time-start)/1.55
+  const {source,elapsed,duration,from,to}=flight,u=elapsed/duration,intro=source===null
   if(u>=1){flight=null;return paint(v,current)}
-  const g=v.ctx,w=v.el.width,h=v.el.height,p=u*u*(3-2*u),burst=sin(Math.PI*u)
-  if(u<.22||u>.78)paint(v,u<.22?flight.source:current)
+  const dissolve=intro?1:ease(u/.22),resolve=ease((u-.73)/.27)
+  // Clear before every pass so pausing, resizing or returning to the tab leaves no trails.
+  const g=v.ctx
+  if(!intro&&dissolve<1)paint(v,source)
+  else if(resolve>0)paint(v,current)
+  else paint(v,-1)
+  const w=v.el.width,h=v.el.height
   g.setTransform(1,0,0,1,0,0)
-  const alpha=Math.min(1,u/.22,(1-u)/.22)
-  g.globalCompositeOperation='destination-out';g.globalAlpha=alpha;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'
-  g.globalAlpha=alpha*.88
-  for(let i=0;i<2600;i++){
-   const a=from[i*613%from.length],b=to[i*997%to.length],r=burst*(9+i%48),angle=i*2.4+p*3
-   g.fillStyle=colors[i%37===0?3:i%3]
-   const s=w*(i%37===0?.006:.003)
-   g.fillRect(((a%200)*(1-p)+(b%200)*p+r*cos(angle))*w/200,((a/200|0)*(1-p)+(b/200|0)*p+r*sin(angle))*h/200,s,s)
+  if(dissolve<1||resolve>0){
+   g.globalCompositeOperation='destination-out'
+   g.globalAlpha=dissolve*(1-resolve)
+   g.fillRect(0,0,w,h)
+   g.globalCompositeOperation='source-over'
+  }
+  const count=w<520?1700:field.length
+  for(let i=0;i<count;i++){
+   const f=field[Math.floor(i*field.length/count)]
+   const alpha=(intro?ease((u-f.delay*.16)/.14):dissolve)*(1-resolve)
+   if(!alpha)continue
+   const p=ease((u-.15*f.delay)/.8),arc=sin(Math.PI*p)
+   const a=intro?0:from[Math.floor(i*from.length/count)]
+   const b=to[Math.floor(i*to.length/count)]
+   const ax=intro?f.x:a%200,ay=intro?f.y:Math.floor(a/200)
+   const rot=arc*(intro?1.16:.69)*(.6+f.depth*.6)
+   const dx=ax-100,dy=ay-100
+   const X=100+(dx*cos(rot)-dy*sin(rot))*(1-p)+(b%200-100)*p+arc*18*f.bend
+   const Y=100+(dx*sin(rot)+dy*cos(rot))*(1-p)+(Math.floor(b/200)-100)*p+arc*17*cos(i*3.07)
+   const r=Math.max(1,w*(f.channel===3?.005:.0016+.0018*f.depth)*(1+arc*.45))
+   g.fillStyle=colors[f.channel]
+   g.globalAlpha=alpha*(.54+.46*f.depth)
+   g.fillRect(X*w/200-r/2,Y*h/200-r/2,r,r)
   }
   g.globalAlpha=1
  }
@@ -774,7 +814,7 @@ if(bar) addEventListener('scroll',()=>{
   frame=0
   if(document.hidden)return
   if(stop||now-last>=32){
-   const dt=stop?0:Math.min(55,now-last)/1000; if(!stop){time+=dt;x+=(px-x)*.075;y+=(py-y)*.075}
+   const dt=stop?0:Math.min(55,now-last)/1000; if(!stop){clock+=dt;if(!flight&&views[0].inView){time+=dt;x+=(px-x)*.075;y+=(py-y)*.075}}
    last=now
    for(const v of views)if(v.inView)v===views[0]?show(v,dt):paint(v)
   }
@@ -782,7 +822,7 @@ if(bar) addEventListener('scroll',()=>{
  }
  function requestDraw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
  function update(){
-  label();if(stop)flight=null
+  label()
   root.classList.toggle('still',stop)
   button.textContent=stop?'▶':'Ⅱ'
   button.setAttribute('aria-pressed',String(!stop))
@@ -790,7 +830,7 @@ if(bar) addEventListener('scroll',()=>{
   requestDraw()
  }
  button.onclick=()=>{stop=!stop;update()}
- reduce.addEventListener('change',()=>{stop=reduce.matches;update()})
+ reduce.addEventListener('change',()=>{stop=reduce.matches;if(stop){opening=false;flight=null}update()})
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',tint)
  new MutationObserver(()=>{tint();update()}).observe(root,{attributes:true,attributeFilter:['lang','data-t']})
  const observer=new IntersectionObserver(entries=>{
